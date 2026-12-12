@@ -16,6 +16,7 @@ class MainActivity : AppCompatActivity() {
     private var pulsaciones = 0
     private lateinit var txtPulsaciones: TextView
 
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
@@ -36,12 +37,6 @@ class MainActivity : AppCompatActivity() {
             contador++
             pulsaciones++
             actualizarPantalla()
-        }
-
-        btnSumar.setOnClickListener {
-            contador++
-            pulsaciones++
-            actualizarPantalla()
             mostrarToastSiDiez()
         }
 
@@ -51,7 +46,15 @@ class MainActivity : AppCompatActivity() {
             actualizarPantalla()
             mostrarToastSiDiez()
         }
+
+        btnReset.setOnClickListener {
+            contador = 0
+            actualizarPantalla()
+        }
+
+        actualizarPantalla()
     }
+
 
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putInt("contador", contador)

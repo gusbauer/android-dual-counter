@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import android.widget.Toast
 
 class MainActivity : AppCompatActivity() {
 
@@ -31,14 +32,27 @@ class MainActivity : AppCompatActivity() {
             actualizarPantalla()
         }
 
+        btnSumar.setOnClickListener {
+            contador++
+            pulsaciones++
+            actualizarPantalla()
+            mostrarToastSiDiez()
+        }
+
         btnRestar.setOnClickListener {
             contador--
             pulsaciones++
             actualizarPantalla()
+            mostrarToastSiDiez()
         }
-        btnReset.setOnClickListener {
-            contador = 0
-            actualizarPantalla()
+    }
+    private fun mostrarToastSiDiez() {
+        if (contador == 10) {
+            Toast.makeText(
+                this,
+                "¡Has llegado a 10!",
+                Toast.LENGTH_SHORT
+            ).show()
         }
     }
 

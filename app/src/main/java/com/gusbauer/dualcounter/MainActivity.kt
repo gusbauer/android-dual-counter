@@ -23,6 +23,7 @@ class MainActivity : AppCompatActivity() {
 
         val btnSumar = findViewById<Button>(R.id.btnSumar)
         val btnRestar = findViewById<Button>(R.id.btnRestar)
+        val btnReset = findViewById<Button>(R.id.btnReset)
 
         btnSumar.setOnClickListener {
             contador++
@@ -33,6 +34,10 @@ class MainActivity : AppCompatActivity() {
         btnRestar.setOnClickListener {
             contador--
             pulsaciones++
+            actualizarPantalla()
+        }
+        btnReset.setOnClickListener {
+            contador = 0
             actualizarPantalla()
         }
     }

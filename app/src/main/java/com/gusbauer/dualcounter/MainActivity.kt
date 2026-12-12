@@ -20,6 +20,15 @@ class MainActivity : AppCompatActivity() {
         btnSumar.setOnClickListener {
             contador++
             txtNumero.text = "$contador"
+
+
+            val btnRestar = findViewById<Button>(R.id.btnRestar)
+
+            btnRestar.setOnClickListener {
+                contador--
+                txtNumero.text = "$contador"
+            }
+
         }
     }
 }

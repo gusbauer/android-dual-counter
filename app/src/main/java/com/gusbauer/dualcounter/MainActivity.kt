@@ -7,6 +7,7 @@ import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import android.widget.Toast
+import android.graphics.Typeface
 
 class MainActivity : AppCompatActivity() {
 
@@ -58,6 +59,13 @@ class MainActivity : AppCompatActivity() {
 
     private fun actualizarPantalla() {
         txtNumero.text = "$contador"
+        val digitos = contador.toString().removePrefix("-").length
+
+        if (digitos > 2) {
+            txtNumero.setTypeface(null, Typeface.BOLD)
+        } else {
+            txtNumero.setTypeface(null, Typeface.NORMAL)
+        }
 
         txtPulsaciones.text = "Pulsaciones totales: $pulsaciones"
 

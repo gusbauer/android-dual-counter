@@ -20,6 +20,11 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        if (savedInstanceState != null) {
+            contador = savedInstanceState.getInt("contador", 0)
+            pulsaciones = savedInstanceState.getInt("pulsaciones", 0)
+        }
+
         txtNumero = findViewById(R.id.txtNumero)
         txtPulsaciones = findViewById(R.id.txtPulsaciones)
 
@@ -46,6 +51,12 @@ class MainActivity : AppCompatActivity() {
             actualizarPantalla()
             mostrarToastSiDiez()
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putInt("contador", contador)
+        outState.putInt("pulsaciones", pulsaciones)
+        super.onSaveInstanceState(outState)
     }
     private fun mostrarToastSiDiez() {
         if (contador == 10) {

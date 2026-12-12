@@ -2,6 +2,7 @@
 package com.gusbauer.dualcounter
 
 import android.os.Bundle
+import android.graphics.Color
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
@@ -9,26 +10,37 @@ import androidx.appcompat.app.AppCompatActivity
 class MainActivity : AppCompatActivity() {
 
     private var contador = 0
+    private lateinit var txtNumero: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        val txtNumero = findViewById<TextView>(R.id.txtNumero)
+        txtNumero = findViewById(R.id.txtNumero)
+
         val btnSumar = findViewById<Button>(R.id.btnSumar)
+        val btnRestar = findViewById<Button>(R.id.btnRestar)
 
         btnSumar.setOnClickListener {
             contador++
-            txtNumero.text = "$contador"
+            actualizarPantalla()
+        }
 
+        btnRestar.setOnClickListener {
+            contador--
+            actualizarPantalla()
+        }
 
-            val btnRestar = findViewById<Button>(R.id.btnRestar)
+        actualizarPantalla()
+    }
 
-            btnRestar.setOnClickListener {
-                contador--
-                txtNumero.text = "$contador"
-            }
+    private fun actualizarPantalla() {
+        txtNumero.text = "$contador"
 
+        when {
+            contador > 0 -> txtNumero.setTextColor(Color.GREEN)
+            contador < 0 -> txtNumero.setTextColor(Color.RED)
+            else -> txtNumero.setTextColor(Color.BLACK)
         }
     }
 }
